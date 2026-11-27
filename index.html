@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e3b2c">
+<title>Solitario</title>
+<meta name="description" content="Solitario Klondike en pixel art retro.">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="crt">
+<canvas id="bg"></canvas>
+
+<div id="stage">
+  <div id="hud">
+    <div class="stat"><i>PUNTOS</i><b id="h-score">0000</b></div>
+    <div class="stat"><i>MOV</i><b id="h-moves">000</b></div>
+    <div class="stat"><i>TIEMPO</i><b id="h-time">00:00</b></div>
+  </div>
+
+  <div id="board"></div>
+  <canvas id="spark"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div id="toast"></div>
+
+  <div id="bar">
+    <button class="btn red" data-act="new">NUEVA</button>
+    <button class="btn blue" data-act="undo">DESHACER</button>
+    <button class="btn orange" data-act="hint">PISTA</button>
+    <button class="btn gold pulse" data-act="auto" hidden>AUTO</button>
+    <button class="btn gray" data-act="menu">MENU</button>
+  </div>
+
+  <!-- TITULO -->
+  <div id="title" class="overlay on">
+    <div class="hero">
+      <div class="jk l"></div>
+      <img class="logo bob" src="assets/logo/64x.png" alt="">
+      <div class="jk r"></div>
+    </div>
+    <h1 id="t-name">SOLITARIO</h1>
+    <p class="sub">KLONDIKE · PIXEL ART</p>
+    <div class="col">
+      <button class="btn blue big" data-act="play">JUGAR</button>
+      <button class="btn gold big" data-act="continue" hidden>CONTINUAR</button>
+      <button class="btn orange" data-act="menu">AJUSTES</button>
+      <button class="btn gray" data-act="help">COMO JUGAR</button>
+    </div>
+    <p class="dim" id="t-stats"></p>
+    <div id="title-back" class="mini-back"></div>
+  </div>
+
+  <!-- MENU -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h2>MENU</h2>
+      <div id="opts"></div>
+      <p class="dim" id="m-seed"></p>
+      <div class="col">
+        <button class="btn blue" data-act="resume">CONTINUAR</button>
+        <button class="btn orange" data-act="again">NUEVA PARTIDA</button>
+        <button class="btn red" data-act="replay">REPETIR ESTA PARTIDA</button>
+        <button class="btn gray" data-act="home">PANTALLA DE TITULO</button>
+      </div>
+      <p class="dim" id="m-stats"></p>
+    </div>
+  </div>
+
+  <!-- CONFIRMAR -->
+  <div id="confirm" class="overlay">
+    <div class="panel small">
+      <h2>¿ABANDONAR?</h2>
+      <p>SE PERDERA EL PROGRESO DE LA PARTIDA ACTUAL.</p>
+      <div class="row">
+        <button class="btn red" data-act="yes">SI</button>
+        <button class="btn blue" data-act="no">NO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AYUDA -->
+  <div id="help" class="overlay">
+    <div class="panel">
+      <h2>COMO JUGAR</h2>
+      <ul class="how">
+        <li>MUEVE TODAS LAS CARTAS A LAS 4 FUNDACIONES, DEL AS AL REY, POR PALO.</li>
+        <li>EN LAS COLUMNAS SE APILA EN ORDEN DESCENDENTE Y COLORES ALTERNOS.</li>
+        <li>SOLO UN REY PUEDE OCUPAR UNA COLUMNA VACIA.</li>
+        <li>ARRASTRA UNA CARTA, O TOCALA PARA ENVIARLA AL MEJOR DESTINO.</li>
+        <li>TOCA EL MAZO PARA ROBAR. CUANDO SE ACABE, TOCALO PARA RECICLAR.</li>
+        <li>TECLAS: ESPACIO ROBAR · U DESHACER · H PISTA · N NUEVA · M MENU.</li>
+      </ul>
+      <div class="col"><button class="btn blue" data-act="home">ENTENDIDO</button></div>
+    </div>
+  </div>
+
+  <!-- VICTORIA -->
+  <div id="win" class="overlay light">
+    <div class="panel">
+      <div class="hero small">
+        <div class="jk l"></div>
+        <img class="logo bob" src="assets/logo/32x.png" alt="">
+        <div class="jk r"></div>
+      </div>
+      <h2 class="gold">¡VICTORIA!</h2>
+      <table class="res">
+        <tr><td>PUNTOS</td><td id="w-score"></td></tr>
+        <tr><td>BONUS TIEMPO</td><td id="w-bonus"></td></tr>
+        <tr><td>TIEMPO</td><td id="w-time"></td></tr>
+        <tr><td>MOVIMIENTOS</td><td id="w-moves"></td></tr>
+      </table>
+      <div class="col">
+        <button class="btn blue big" data-act="again">OTRA PARTIDA</button>
+        <button class="btn gray" data-act="home">MENU PRINCIPAL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading">CARGANDO...</div>
+</div>
+
+<div id="crt"></div>
+
+<script src="js/game.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
